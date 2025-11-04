@@ -1,65 +1,85 @@
-import Image from "next/image";
+import React from "react";
 
-export default function Home() {
+export default function FlockInfo() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen bg-gradient-to-br from-[#F6F8F3] to-[#E3EAD8] flex flex-col items-center py-16 px-4 text-[#2E3B2E] font-inter">
+      {/* Title Section */}
+      <div className="text-center mb-12">
+        <h1 className="text-5xl sm:text-7xl font-extrabold text-[#3A5A40] tracking-widest">
+          INFO
+        </h1>
+        <p className="text-xl sm:text-2xl italic text-[#588157] mt-2">flock</p>
+      </div>
+
+      {/* Info Cards Section */}
+      <div className="flex flex-wrap justify-center gap-6 mb-16 max-w-5xl">
+        {[
+          { title: "Our Story", text: "Learn about how it all started." },
+          { title: "Mission", text: "Discover our vision and purpose." },
+          { title: "Team", text: "Meet the amazing people behind us." },
+          { title: "Goals", text: "Our future ambitions and targets." },
+        ].map((item, index) => (
+          <div
+            key={index}
+            className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-transform duration-300 hover:-translate-y-2 text-center p-8 w-56"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <h2 className="text-lg sm:text-xl font-semibold text-[#588157] mb-2">
+              {item.title}
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Help Section */}
+      <div className="bg-white rounded-3xl shadow-xl p-10 sm:p-12 w-full max-w-5xl text-center">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3A5A40] mb-10">
+          How We Offer Help
+        </h2>
+
+        <div className="flex flex-wrap justify-center gap-6">
+          {[
+            {
+              title: "Guidance",
+              color: "bg-[#E9F5DB]",
+              text: "Expert advice and direction.",
+              textColor: "text-[#2E3B2E]",
+            },
+            {
+              title: "Support",
+              color: "bg-[#CFE1B9]",
+              text: "We’re here for you every step.",
+              textColor: "text-[#2E3B2E]",
+            },
+            {
+              title: "Community",
+              color: "bg-[#B5C99A]",
+              text: "Connect with others like you.",
+              textColor: "text-[#2E3B2E]",
+            },
+            {
+              title: "Resources",
+              color: "bg-[#97A97C]",
+              text: "Access helpful materials anytime.",
+              textColor: "text-[#F6F8F3]",
+            },
+            {
+              title: "Tools",
+              color: "bg-[#6B705C]",
+              text: "Find tools for your journey.",
+              textColor: "text-[#F6F8F3]",
+            },
+          ].map((card, index) => (
+            <div
+              key={index}
+              className={`${card.color} ${card.textColor} rounded-2xl shadow-md hover:shadow-xl transition-transform duration-300 hover:-translate-y-2 p-6 w-44`}
+            >
+              <h3 className="text-lg font-semibold mb-2">{card.title}</h3>
+              <p className="text-sm leading-relaxed">{card.text}</p>
+            </div>
+          ))}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
